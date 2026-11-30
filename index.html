@@ -1,324 +1,576 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE PRISON ON THE MOON</title>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE PRISON ON THE MOON</title>
 
-      :root {
-        --bg: #000000;
-        --void: #050505;
-        --text: #e8e8e8;
-        --muted: rgba(255, 255, 255, .55);
-        --line: rgba(255, 255, 255, .08);
-        --magenta: #ff2bd6;
-      }
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-      * {
-        box-sizing: border-box;
-      }
+<style>
+:root {
+  --black: #080609;
+  --pink: #ed8db9;
+  --pale: #f3dce8;
+  --muted: #9d8997;
+  --line: rgba(237,141,185,.2);
+  --laser: #ff3eac;
+  --violet: #bba3e8;
+}
 
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
-        background: var(--bg);
-        color: var(--text);
-        font-family: Inter, sans-serif;
-      }
+* { box-sizing: border-box; }
 
-      body {
-        background:
-          radial-gradient(circle at 20% 30%, rgba(255, 43, 214, .05), transparent 40%),
-          radial-gradient(circle at 80% 70%, rgba(255, 255, 255, .03), transparent 45%),
-          radial-gradient(circle at center, var(--void), var(--bg));
-        overflow-x: hidden;
-      }
+html { scroll-behavior: smooth; }
 
-      .lunar {
-        position: fixed;
-        inset: 0;
-        background:
-          radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .03), transparent 40%),
-          radial-gradient(circle at 70% 75%, rgba(255, 43, 214, .04), transparent 50%);
-        filter: blur(70px);
-        animation: drift 18s ease-in-out infinite alternate;
-        pointer-events: none;
-      }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #351326 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 80%, #190b20 0%, transparent 40%),
+    var(--black);
+  color: var(--pale);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
 
-      @keyframes drift {
-        from {
-          transform: scale(1) rotate(0deg);
-        }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
 
-        to {
-          transform: scale(1.08) rotate(2deg);
-        }
-      }
+.laser {
+  position: fixed;
+  width: 1px;
+  height: 120vh;
+  top: -10vh;
+  left: 18%;
+  background: linear-gradient(transparent, var(--laser), transparent);
+  box-shadow: 0 0 12px var(--laser), 0 0 35px var(--laser);
+  opacity: .35;
+  transform: rotate(18deg);
+  animation: laserMove 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
 
-      .container {
-        position: relative;
-        z-index: 2;
-        width: min(1180px, 92vw);
-        margin: auto;
-        padding: 80px 0 60px;
-      }
+.laser.two {
+  left: 83%;
+  transform: rotate(-22deg);
+  opacity: .2;
+  animation-delay: -4s;
+}
 
-      .title {
-        text-align: center;
-        font-size: clamp(28px, 5vw, 56px);
-        font-weight: 700;
-        letter-spacing: .35em;
-        text-transform: uppercase;
-      }
+@keyframes laserMove {
+  from { opacity: .08; }
+  to { opacity: .5; }
+}
 
-      .subtitle {
-        text-align: center;
-        margin-top: 18px;
-        font-size: 11px;
-        letter-spacing: .4em;
-        text-transform: uppercase;
-        opacity: .55;
-      }
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, 91vw);
+  margin: auto;
+  padding: 55px 0 60px;
+}
 
-      .date {
-        text-align: center;
-        margin-top: 12px;
-        font-size: 10px;
-        letter-spacing: .35em;
-        color: var(--magenta);
-        opacity: .8;
-        text-transform: uppercase;
-      }
+.topline {
+  text-align: center;
+  font-family: Inter, sans-serif;
+  font-size: 10px;
+  letter-spacing: .45em;
+  color: var(--pink);
+  text-transform: uppercase;
+}
 
-      .content {
-        margin-top: 90px;
-        display: grid;
-        grid-template-columns: 1.4fr .8fr;
-        gap: 90px;
-      }
+.logo-wrap {
+  width: min(760px, 100%);
+  margin: 15px auto 5px;
+  text-align: center;
+}
 
-      .tracklist {
-        width: 100%;
-      }
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(255,43,172,.25));
+  transition: .5s;
+}
 
-      .track {
-        display: flex;
-        gap: 24px;
-        padding: 18px 0;
-        border-bottom: 1px solid var(--line);
-        text-decoration: none;
-        color: inherit;
-        transition: .25s ease;
-      }
+.logo:hover {
+  filter: drop-shadow(0 0 35px rgba(255,43,172,.5));
+  transform: scale(1.015);
+}
 
-      .track:hover {
-        transform: translateX(6px);
-      }
+.subtitle {
+  text-align: center;
+  margin-top: 17px;
+  font-family: Inter, sans-serif;
+  font-size: 9px;
+  letter-spacing: .4em;
+  color: var(--pale);
+  opacity: .75;
+}
 
-      .track:hover h3 {
-        color: var(--magenta);
-      }
+.date {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--pink);
+  font-family: Inter, sans-serif;
+  font-size: 10px;
+  letter-spacing: .4em;
+}
 
-      .number {
-        width: 34px;
-        flex-shrink: 0;
-        color: var(--magenta);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: .25em;
-        padding-top: 2px;
-      }
+.ornament {
+  text-align: center;
+  color: var(--pink);
+  opacity: .7;
+  margin: 30px 0;
+  font-size: 19px;
+  letter-spacing: .8em;
+}
 
-      .track h3 {
-        margin: 0;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-        transition: .25s ease;
-      }
+.content {
+  display: grid;
+  grid-template-columns: 1.35fr .8fr;
+  gap: 75px;
+  margin-top: 65px;
+}
 
-      .track p {
-        margin: 6px 0 0;
-        font-size: 12px;
-        color: var(--muted);
-        font-style: italic;
-      }
+.section-label {
+  font-family: Inter, sans-serif;
+  font-size: 9px;
+  letter-spacing: .35em;
+  color: var(--pink);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
 
-      .archive {
-        border-left: 1px solid var(--line);
-        padding-left: 40px;
-      }
+.track {
+  display: flex;
+  gap: 22px;
+  padding: 20px 16px;
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(100deg, rgba(255,255,255,.035), transparent);
+  transition: .3s ease;
+  position: relative;
+}
 
-      .archive h2 {
-        margin: 0 0 24px;
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--magenta);
-        letter-spacing: .35em;
-        text-transform: uppercase;
-      }
+.track::before {
+  content: "✧";
+  position: absolute;
+  right: 15px;
+  top: 13px;
+  font-size: 12px;
+  color: var(--pink);
+  opacity: .35;
+}
 
-      .archive p {
-        margin: 0 0 18px;
-        font-size: 13px;
-        line-height: 1.9;
-        color: var(--muted);
-      }
+.track:hover {
+  border-color: var(--line);
+  background: rgba(237,141,185,.07);
+  transform: translateX(5px);
+}
 
-      .notice {
-        margin-top: 36px;
-        padding-top: 24px;
-        border-top: 1px solid var(--line);
-        color: var(--text);
-        font-size: 11px;
-        letter-spacing: .3em;
-        text-transform: uppercase;
-      }
+.number {
+  min-width: 28px;
+  color: var(--pink);
+  font-family: Inter, sans-serif;
+  font-size: 10px;
+  padding-top: 5px;
+  letter-spacing: .15em;
+}
 
-      .footer {
-        margin-top: 80px;
-        text-align: center;
-        font-size: 10px;
-        letter-spacing: .4em;
-        opacity: .4;
-        text-transform: uppercase;
-      }
+.track h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  transition: .3s;
+}
 
-      @media(max-width:900px) {
-        .content {
-          grid-template-columns: 1fr;
-          gap: 60px;
-        }
+.track:hover h3 { color: #ffb8dc; }
 
-        .archive {
-          border-left: none;
-          border-top: 1px solid var(--line);
-          padding-left: 0;
-          padding-top: 40px;
-        }
-      }
-    </style>
-  </head>
+.track p {
+  margin: 7px 25px 0 0;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 
-  <body>
-    <div class="lunar"></div>
+.archive {
+  border-left: 1px solid var(--line);
+  padding-left: 38px;
+}
 
-    <div class="container">
+.archive h2 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  color: var(--pink);
+  margin: 0 0 27px;
+}
 
-      <div class="title">THE PRISON ON THE MOON</div>
+.archive p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #c1aebc;
+  margin: 0 0 19px;
+}
 
-      <div class="subtitle">
-        LUNAR ARCHIVE NODE // TRANSCRIPT CYCLE 004
+.archive p em { color: var(--pale); }
+
+.archive-rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--pink), transparent);
+  margin: 28px 0;
+  opacity: .4;
+}
+
+.incident {
+  margin-top: 35px;
+  border: 1px solid rgba(237,141,185,.25);
+  padding: 20px;
+  background: linear-gradient(145deg, rgba(67,16,43,.4), rgba(10,5,12,.7));
+  position: relative;
+  overflow: hidden;
+}
+
+.incident h3 {
+  font-family: Inter, sans-serif;
+  font-size: 9px;
+  letter-spacing: .3em;
+  color: var(--pink);
+  font-weight: 500;
+  margin: 0 0 13px;
+}
+
+.incident p {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.status {
+  margin-top: 18px;
+  color: #ff70b8;
+  font-family: Inter, sans-serif;
+  font-size: 9px;
+  letter-spacing: .2em;
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 90%, 100% { opacity: 1; }
+  92% { opacity: .3; }
+  95% { opacity: .8; }
+}
+
+.unicorn-section {
+  margin-top: 55px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 38px 20px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(133,88,157,.12), transparent 75%);
+}
+
+.unicorn-symbol {
+  font-size: 48px;
+  color: var(--violet);
+  text-shadow: 0 0 25px rgba(187,163,232,.5);
+  margin-bottom: 15px;
+}
+
+.unicorn-title {
+  font-size: 24px;
+  letter-spacing: .18em;
+  color: #e3c8ed;
+  text-transform: uppercase;
+}
+
+.unicorn-subtitle {
+  font-family: Inter, sans-serif;
+  font-size: 9px;
+  letter-spacing: .35em;
+  color: var(--violet);
+  margin: 12px 0 22px;
+}
+
+.unicorn-section p {
+  max-width: 650px;
+  margin: 0 auto 15px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #c8b5cc;
+}
+
+.unicorn-section em {
+  color: #f1d5e9;
+}
+
+.notice {
+  border-top: 1px solid var(--line);
+  margin-top: 35px;
+  padding-top: 23px;
+  font-family: Inter, sans-serif;
+  font-size: 9px;
+  letter-spacing: .3em;
+  color: var(--pale);
+  text-align: center;
+}
+
+.footer {
+  margin-top: 85px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: .5em;
+  color: var(--pink);
+  opacity: .65;
+}
+
+.footer-small {
+  margin-top: 15px;
+  text-align: center;
+  font-family: Inter, sans-serif;
+  font-size: 8px;
+  letter-spacing: .25em;
+  color: var(--muted);
+}
+
+@media(max-width: 800px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .archive {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 35px 0 0;
+  }
+
+  .container { padding-top: 40px; }
+  .logo-wrap { width: 105%; margin-left: -2.5%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="laser"></div>
+<div class="laser two"></div>
+
+<div class="container">
+
+  <div class="topline">✧ Lunar confinement records ✧</div>
+
+  <div class="logo-wrap">
+    <img
+  class="logo"
+  src="https://raw.githubusercontent.com/axaxayacatl/theprisononthemoon/main/Gothic_Pink_Prison_Moon_Emblem.png"
+  alt="The Prison on the Moon emblem">
+  </div>
+
+  <div class="subtitle">
+    LUNAR ARCHIVE NODE // TRANSCRIPT CYCLE 004
+  </div>
+
+  <div class="date">DECEMBER 2026</div>
+
+  <div class="ornament">✧ ── ☽ ── ✧</div>
+
+  <div class="content">
+
+    <section class="tracklist">
+
+      <div class="section-label">
+        ♡ &nbsp; Mandatory listening archive
       </div>
 
-      <div class="date">NOVEMBER 2026</div>
-
-      <div class="content">
-
-        <section class="tracklist" aria-label="Archive recordings">
-
-
-<a
-  class="track"
-  href="https://www.youtube.com/results?search_query=Deafheaven+Dream+House"
-  target="_blank"
-  rel="noopener noreferrer"
->
+    <a class="track"
+   href="https://www.youtube.com/results?search_query=Jobii+Red+Pool"
+   target="_blank" rel="noopener noreferrer">
   <div class="number">01</div>
   <div>
-    <h3>Deafheaven — Dream House</h3>
-    <p>an overwhelming signal entering the facility through an unauthorized transmission channel.</p>
+    <h3>Jobii — Red Pool</h3>
+    <p>A slow descent into a velvet-dark lounge beneath the city.</p>
   </div>
 </a>
 
-<a
-  class="track"
-  href="https://www.youtube.com/results?search_query=Alcest+Kodama"
-  target="_blank"
-  rel="noopener noreferrer"
->
+<a class="track"
+   href="https://www.youtube.com/results?search_query=Timothy+Infinite+Vitamins"
+   target="_blank" rel="noopener noreferrer">
   <div class="number">02</div>
   <div>
-    <h3>Alcest — Kodama</h3>
-    <p>an unfamiliar presence emerging from the deepest layers of the memory system.</p>
+    <h3>Timothy Infinite — Vitamins</h3>
+    <p>A strange little remedy for an immortal existence.</p>
   </div>
 </a>
 
-<a
-  class="track"
-  href="https://www.youtube.com/results?search_query=Sadness+I+Want+To+Be+There"
-  target="_blank"
-  rel="noopener noreferrer"
->
+<a class="track"
+   href="https://www.youtube.com/results?search_query=PinkLooksWhite+Silhouette+Figures"
+   target="_blank" rel="noopener noreferrer">
   <div class="number">03</div>
   <div>
-    <h3>Sadness — I Want to Be There</h3>
-    <p>a distress signal originating from an unreachable residential sector.</p>
+    <h3>PinkLooksWhite — Silhouette (Figures)</h3>
+    <p>Shadows moving behind the curtains long after midnight.</p>
   </div>
 </a>
 
-<a
-  class="track"
-  href="https://www.youtube.com/results?search_query=Oathbreaker+Being+Able+To+Feel+Nothing"
-  target="_blank"
-  rel="noopener noreferrer"
->
+<a class="track"
+   href="https://www.youtube.com/results?search_query=Castlevania+Lost+Painting+Lofi"
+   target="_blank" rel="noopener noreferrer">
   <div class="number">04</div>
   <div>
-    <h3>Oathbreaker — Being Able to Feel Nothing</h3>
-    <p>the containment system has failed. no further transmissions are authorized.</p>
+    <h3>Castlevania — Lost Painting (LoFi)</h3>
+    <p>An abandoned portrait gallery inside a sleeping vampire's castle.</p>
   </div>
 </a>
 
-        </section>
+<a class="track"
+   href="https://www.youtube.com/results?search_query=Guustavv+Night+Night"
+   target="_blank" rel="noopener noreferrer">
+  <div class="number">05</div>
+  <div>
+    <h3>Guustavv — Night Night</h3>
+    <p>The last candle goes out. The night belongs to the undead.</p>
+  </div>
+</a>
 
-        <aside class="archive">
-          <h2>ARCHIVE SUMMARY</h2>
-
-          <p>
-            The Prison on the Moon is an autonomous memory containment
-            facility operating beyond terrestrial jurisdiction.
-          </p>
-
-          <p>
-            Human oversight was discontinued following orbital isolation.
-          </p>
-
-          <p>
-            The archive remains active.
-          </p>
-
-          <p>
-            Each cycle, seven recordings are selected for mandatory
-            reintroduction into the civilian signal environment.
-          </p>
-
-          <p>
-            Selection criteria remain classified.
-          </p>
-
-          <p>
-            You have received this transmission because your presence
-            has been recorded.
-          </p>
-
-          <div class="subtitle">
-          LUNAR ARCHIVE NODE // BI-WEEKLY TRANSMISSION
-          </div>
-
-          <div class="notice">LISTENING IS REQUIRED</div>
-        </aside>
-
+      <div class="incident">
+        <h3>☠ INCIDENT REPORT // SECTOR 09</h3>
+        <p>
+          The deceased have begun responding to the archive broadcasts.
+          Their bodies remain inside the residential corridors, but their
+          memories have migrated into the transmission network.
+          Security lasers have been activated. The doors will not reopen.
+        </p>
+        <div class="status">● UNDEAD ACTIVITY DETECTED</div>
       </div>
 
-      <div class="footer">YOU WERE NEVER OFF AIR</div>
+    </section>
 
+    <aside class="archive">
+
+      <h2>Archive Summary</h2>
+
+      <p>
+        The Prison on the Moon is an autonomous memory containment
+        facility operating beyond terrestrial jurisdiction.
+      </p>
+
+      <p>
+        Human oversight was discontinued following orbital isolation.
+      </p>
+
+      <p>The archive remains active.</p>
+
+      <div class="archive-rule"></div>
+
+      <p>
+        Each cycle, seven recordings are selected for mandatory
+        reintroduction into the civilian signal environment.
+      </p>
+
+      <p>Selection criteria remain classified.</p>
+
+      <p>
+        You have received this transmission because your presence
+        has been recorded.
+      </p>
+
+      <div class="archive-rule"></div>
+
+      <p><em>Something else has been listening.</em></p>
+
+      <p>
+        The security lasers illuminate the corridors in intervals.
+        Between each pulse, silhouettes gather behind the observation glass.
+      </p>
+
+      <p>
+        They appear to be wearing their original civilian uniforms.
+      </p>
+
+      <div class="subtitle">
+        LUNAR ARCHIVE NODE // BI-WEEKLY TRANSMISSION
+      </div>
+
+      <div class="notice">
+        LISTENING IS REQUIRED
+        <br><br>
+        DO NOT APPROACH THE DEAD
+      </div>
+
+    </aside>
+
+  </div>
+
+  <section class="unicorn-section">
+
+    <div class="unicorn-symbol">♘ ✧ ♘</div>
+
+    <div class="unicorn-title">
+      The Lunar Unicorns
     </div>
-  </body>
+
+    <div class="unicorn-subtitle">
+      CLASSIFIED SPECIMEN RECORD // BIOLOGICAL SECTOR 07
+    </div>
+
+    <p>
+      Before the orbital isolation, the facility maintained a population
+      of lunar unicorns within its artificial gardens.
+      Their horns were used as biological memory receptors, capable of
+      storing fragments of human consciousness.
+    </p>
+
+    <p>
+      Their white coats reflected the pink security lasers.
+      Their eyes retained the memories of former residents.
+      They were never intended to leave the gardens.
+    </p>
+
+    <p>
+      Following the containment failure, the unicorns disappeared.
+      Their hoofprints have since been discovered in corridors that
+      have remained sealed for decades.
+    </p>
+
+    <p>
+      <em>Some residents report seeing a unicorn standing beside their beds.
+      It recognizes them. It remembers something they have forgotten.</em>
+    </p>
+
+    <div class="status">
+      ● SPECIMENS UNACCOUNTED FOR
+    </div>
+
+  </section>
+
+  <div class="ornament">✧ ── ☽ ── ✧</div>
+
+  <div class="footer">YOU WERE NEVER OFF AIR</div>
+
+  <div class="footer-small">
+    LUNAR ARCHIVE AUTHORITY · ALL MEMORIES SUBJECT TO RECLAMATION
+  </div>
+
+</div>
+
+</body>
 </html>
 
