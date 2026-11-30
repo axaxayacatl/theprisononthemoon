@@ -10,12 +10,11 @@
 
 <style>
 :root {
-  --black: #080609;
+  --black: #08050a;
   --pink: #ed8db9;
-  --pale: #f3dce8;
-  --muted: #9d8997;
-  --line: rgba(237,141,185,.2);
-  --laser: #ff3eac;
+  --pale: #f5e3ee;
+  --muted: #a995a4;
+  --line: rgba(237,141,185,.25);
   --violet: #bba3e8;
 }
 
@@ -26,11 +25,10 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 0%, #351326 0%, transparent 55%),
-    radial-gradient(ellipse at 100% 80%, #190b20 0%, transparent 40%),
-    var(--black);
   color: var(--pale);
+  background:
+    radial-gradient(ellipse at 50% 5%, #351326 0%, transparent 55%),
+    #08050a;
   font-family: 'Cormorant Garamond', serif;
   overflow-x: hidden;
 }
@@ -39,107 +37,165 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 10;
   pointer-events: none;
-  opacity: .13;
+  opacity: .12;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
 
-.laser {
-  position: fixed;
-  width: 1px;
-  height: 120vh;
-  top: -10vh;
-  left: 18%;
-  background: linear-gradient(transparent, var(--laser), transparent);
-  box-shadow: 0 0 12px var(--laser), 0 0 35px var(--laser);
-  opacity: .35;
-  transform: rotate(18deg);
-  animation: laserMove 8s ease-in-out infinite alternate;
+/* EMBLEM BACKGROUND */
+
+.hero {
+  min-height: 790px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 45px 20px 70px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(8,5,10,.28) 0%,
+      rgba(8,5,10,.3) 35%,
+      rgba(8,5,10,.78) 75%,
+      #08050a 100%
+    ),
+    url("https://raw.githubusercontent.com/axaxayacatl/theprisononthemoon/main/Gothic_Pink_Prison_Moon_Emblem.png");
+  background-repeat: no-repeat;
+  background-position: center 36%;
+  background-size: min(850px, 100vw) auto;
+  opacity: .9;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 38%, transparent 0%, rgba(8,5,10,.12) 48%, #08050a 100%);
   pointer-events: none;
 }
 
-.laser.two {
-  left: 83%;
-  transform: rotate(-22deg);
-  opacity: .2;
-  animation-delay: -4s;
-}
-
-@keyframes laserMove {
-  from { opacity: .08; }
-  to { opacity: .5; }
-}
-
-.container {
-  position: relative;
-  z-index: 2;
-  width: min(1120px, 91vw);
-  margin: auto;
-  padding: 55px 0 60px;
-}
-
-.topline {
-  text-align: center;
+.hero-kicker {
   font-family: Inter, sans-serif;
-  font-size: 10px;
-  letter-spacing: .45em;
+  font-size: 9px;
+  letter-spacing: .55em;
   color: var(--pink);
+  text-transform: uppercase;
+  margin-bottom: auto;
+}
+
+.hero-content {
+  width: 100%;
+  margin-top: 390px;
+  position: relative;
+  text-shadow: 0 2px 18px #08050a, 0 0 30px #08050a;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(27px, 5vw, 53px);
+  font-weight: 500;
+  letter-spacing: .2em;
+  line-height: 1.15;
   text-transform: uppercase;
 }
 
-.logo-wrap {
-  width: min(760px, 100%);
-  margin: 15px auto 5px;
-  text-align: center;
-}
-
-.logo {
-  display: block;
-  width: 220px;
-  max-width: 80%;
-  height: auto;
-  margin: 0 auto;
-}
-
-.logo:hover {
-  filter: drop-shadow(0 0 35px rgba(255,43,172,.5));
-  transform: scale(1.015);
-}
-
 .subtitle {
-  text-align: center;
   margin-top: 17px;
   font-family: Inter, sans-serif;
   font-size: 9px;
   letter-spacing: .4em;
-  color: var(--pale);
-  opacity: .75;
+  color: var(--pink);
 }
 
 .date {
-  margin-top: 14px;
-  text-align: center;
-  color: var(--pink);
+  margin-top: 12px;
   font-family: Inter, sans-serif;
-  font-size: 10px;
-  letter-spacing: .4em;
+  font-size: 9px;
+  letter-spacing: .35em;
+  color: var(--muted);
 }
 
 .ornament {
   text-align: center;
   color: var(--pink);
   opacity: .7;
-  margin: 30px 0;
-  font-size: 19px;
+  margin: 20px 0;
   letter-spacing: .8em;
+}
+
+/* LASER DETAILS */
+
+.laser {
+  position: fixed;
+  width: 1px;
+  height: 120vh;
+  top: -10vh;
+  left: 15%;
+  background: linear-gradient(transparent, #ff3eac, transparent);
+  box-shadow: 0 0 12px #ff3eac, 0 0 35px #ff3eac;
+  opacity: .25;
+  transform: rotate(18deg);
+  animation: pulse 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.laser.two {
+  left: 86%;
+  transform: rotate(-22deg);
+  animation-delay: -4s;
+}
+
+@keyframes pulse {
+  from { opacity: .08; }
+  to { opacity: .45; }
+}
+
+/* PAGE CONTENT */
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, 91vw);
+  margin: auto;
+  padding: 0 0 65px;
 }
 
 .content {
   display: grid;
   grid-template-columns: 1.35fr .8fr;
-  gap: 75px;
-  margin-top: 65px;
+  gap: 35px;
+  align-items: start;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: rgba(13,7,15,.88);
+  backdrop-filter: blur(12px);
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0,0,0,.3);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(237,141,185,.07);
+  pointer-events: none;
 }
 
 .section-label {
@@ -154,29 +210,18 @@ body::before {
 .track {
   display: flex;
   gap: 22px;
-  padding: 20px 16px;
+  padding: 19px 14px;
   margin-bottom: 8px;
   text-decoration: none;
   color: inherit;
   border: 1px solid transparent;
   background: linear-gradient(100deg, rgba(255,255,255,.035), transparent);
   transition: .3s ease;
-  position: relative;
-}
-
-.track::before {
-  content: "✧";
-  position: absolute;
-  right: 15px;
-  top: 13px;
-  font-size: 12px;
-  color: var(--pink);
-  opacity: .35;
 }
 
 .track:hover {
   border-color: var(--line);
-  background: rgba(237,141,185,.07);
+  background: rgba(237,141,185,.08);
   transform: translateX(5px);
 }
 
@@ -194,13 +239,12 @@ body::before {
   font-size: 19px;
   font-weight: 600;
   letter-spacing: .06em;
-  transition: .3s;
 }
 
 .track:hover h3 { color: #ffb8dc; }
 
 .track p {
-  margin: 7px 25px 0 0;
+  margin: 7px 20px 0 0;
   font-family: 'IM Fell English', serif;
   font-style: italic;
   font-size: 14px;
@@ -210,22 +254,22 @@ body::before {
 
 .archive {
   border-left: 1px solid var(--line);
-  padding-left: 38px;
+  padding-left: 28px;
 }
 
 .archive h2 {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: .16em;
   color: var(--pink);
-  margin: 0 0 27px;
+  margin: 0 0 25px;
 }
 
 .archive p {
   font-size: 16px;
   line-height: 1.75;
   color: #c1aebc;
-  margin: 0 0 19px;
+  margin: 0 0 18px;
 }
 
 .archive p em { color: var(--pale); }
@@ -233,17 +277,17 @@ body::before {
 .archive-rule {
   height: 1px;
   background: linear-gradient(90deg, var(--pink), transparent);
-  margin: 28px 0;
+  margin: 25px 0;
   opacity: .4;
 }
 
+/* INCIDENT */
+
 .incident {
-  margin-top: 35px;
-  border: 1px solid rgba(237,141,185,.25);
-  padding: 20px;
+  margin-top: 28px;
+  border: 1px solid rgba(237,141,185,.3);
+  padding: 22px;
   background: linear-gradient(145deg, rgba(67,16,43,.4), rgba(10,5,12,.7));
-  position: relative;
-  overflow: hidden;
 }
 
 .incident h3 {
@@ -278,13 +322,16 @@ body::before {
   95% { opacity: .8; }
 }
 
+/* UNICORN ARCHIVE */
+
 .unicorn-section {
-  margin-top: 55px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 38px 20px;
+  margin-top: 35px;
+  border: 1px solid rgba(187,163,232,.35);
+  padding: 42px 25px;
   text-align: center;
-  background: radial-gradient(ellipse at center, rgba(133,88,157,.12), transparent 75%);
+  background:
+    radial-gradient(ellipse at center, rgba(133,88,157,.16), transparent 75%),
+    rgba(12,7,16,.85);
 }
 
 .unicorn-symbol {
@@ -295,7 +342,7 @@ body::before {
 }
 
 .unicorn-title {
-  font-size: 24px;
+  font-size: 26px;
   letter-spacing: .18em;
   color: #e3c8ed;
   text-transform: uppercase;
@@ -306,25 +353,23 @@ body::before {
   font-size: 9px;
   letter-spacing: .35em;
   color: var(--violet);
-  margin: 12px 0 22px;
+  margin: 12px 0 25px;
 }
 
 .unicorn-section p {
-  max-width: 650px;
-  margin: 0 auto 15px;
+  max-width: 680px;
+  margin: 0 auto 16px;
   font-size: 17px;
   line-height: 1.8;
   color: #c8b5cc;
 }
 
-.unicorn-section em {
-  color: #f1d5e9;
-}
+.unicorn-section em { color: #f1d5e9; }
 
 .notice {
   border-top: 1px solid var(--line);
-  margin-top: 35px;
-  padding-top: 23px;
+  margin-top: 30px;
+  padding-top: 22px;
   font-family: Inter, sans-serif;
   font-size: 9px;
   letter-spacing: .3em;
@@ -333,12 +378,12 @@ body::before {
 }
 
 .footer {
-  margin-top: 85px;
+  margin-top: 65px;
   text-align: center;
   font-size: 11px;
   letter-spacing: .5em;
   color: var(--pink);
-  opacity: .65;
+  opacity: .75;
 }
 
 .footer-small {
@@ -351,19 +396,51 @@ body::before {
 }
 
 @media(max-width: 800px) {
+  .hero {
+    min-height: 650px;
+    padding-top: 30px;
+  }
+
+  .hero::before {
+    background-size: min(650px, 115vw) auto;
+    background-position: center 30%;
+  }
+
+  .hero-content {
+    margin-top: 320px;
+  }
+
   .content {
     grid-template-columns: 1fr;
-    gap: 55px;
+    gap: 28px;
   }
 
   .archive {
     border-left: none;
     border-top: 1px solid var(--line);
-    padding: 35px 0 0;
+    padding: 28px 0 0;
   }
 
-  .container { padding-top: 40px; }
-  .logo-wrap { width: 105%; margin-left: -2.5%; }
+  .panel { padding: 22px 18px; }
+
+  h1 { letter-spacing: .12em; }
+
+  .unicorn-section { padding: 32px 18px; }
+}
+
+@media(max-width: 420px) {
+  .hero {
+    min-height: 570px;
+  }
+
+  .hero::before {
+    background-size: 115vw auto;
+    background-position: center 25%;
+  }
+
+  .hero-content { margin-top: 275px; }
+
+  .subtitle { letter-spacing: .2em; }
 }
 </style>
 </head>
@@ -373,82 +450,76 @@ body::before {
 <div class="laser"></div>
 <div class="laser two"></div>
 
-<div class="container">
+<header class="hero">
+  <div class="hero-kicker">✧ Lunar Confinement Records ✧</div>
 
-  <div class="topline">✧ Lunar confinement records ✧</div>
-
-  <div class="logo-wrap">
-    <img
-  class="logo"
-  src="https://raw.githubusercontent.com/axaxayacatl/theprisononthemoon/main/Gothic_Pink_Prison_Moon_Emblem.png"
-  alt="The Prison on the Moon emblem">
+  <div class="hero-content">
+    <h1>The Prison on the Moon</h1>
+    <div class="subtitle">LUNAR ARCHIVE NODE // TRANSCRIPT CYCLE 004</div>
+    <div class="date">DECEMBER 2026</div>
   </div>
+</header>
 
-  <div class="subtitle">
-    LUNAR ARCHIVE NODE // TRANSCRIPT CYCLE 004
-  </div>
-
-  <div class="date">DECEMBER 2026</div>
+<main class="container">
 
   <div class="ornament">✧ ── ☽ ── ✧</div>
 
   <div class="content">
 
-    <section class="tracklist">
-
+    <section class="panel">
       <div class="section-label">
-        ♡ &nbsp; Mandatory listening archive
+        ♡ &nbsp; Mandatory Listening Archive
       </div>
 
-    <a class="track"
-   href="https://www.youtube.com/results?search_query=Jobii+Red+Pool"
-   target="_blank" rel="noopener noreferrer">
-  <div class="number">01</div>
-  <div>
-    <h3>Jobii — Red Pool</h3>
-    <p>A slow descent into a velvet-dark lounge beneath the city.</p>
-  </div>
-</a>
+      <a class="track"
+         href="https://www.youtube.com/results?search_query=Jobii+Red+Pool"
+         target="_blank" rel="noopener noreferrer">
+        <div class="number">01</div>
+        <div>
+          <h3>Jobii — Red Pool</h3>
+          <p>A slow descent into a velvet-dark lounge beneath the city.</p>
+        </div>
+      </a>
 
-<a class="track"
-   href="https://www.youtube.com/results?search_query=Timothy+Infinite+Vitamins"
-   target="_blank" rel="noopener noreferrer">
-  <div class="number">02</div>
-  <div>
-    <h3>Timothy Infinite — Vitamins</h3>
-    <p>A strange little remedy for an immortal existence.</p>
-  </div>
-</a>
+      <a class="track"
+         href="https://www.youtube.com/results?search_query=Timothy+Infinite+Vitamins"
+         target="_blank" rel="noopener noreferrer">
+        <div class="number">02</div>
+        <div>
+          <h3>Timothy Infinite — Vitamins</h3>
+          <p>A strange little remedy for an immortal existence.</p>
+        </div>
+      </a>
 
-<a class="track"
-   href="https://www.youtube.com/results?search_query=PinkLooksWhite+Silhouette+Figures"
-   target="_blank" rel="noopener noreferrer">
-  <div class="number">03</div>
-  <div>
-    <h3>PinkLooksWhite — Silhouette (Figures)</h3>
-    <p>Shadows moving behind the curtains long after midnight.</p>
-  </div>
-</a>
+      <a class="track"
+         href="https://www.youtube.com/results?search_query=PinkLooksWhite+Silhouette+Figures"
+         target="_blank" rel="noopener noreferrer">
+        <div class="number">03</div>
+        <div>
+          <h3>PinkLooksWhite — Silhouette (Figures)</h3>
+          <p>Shadows moving behind the curtains long after midnight.</p>
+        </div>
+      </a>
 
-<a class="track"
-   href="https://www.youtube.com/results?search_query=Castlevania+Lost+Painting+Lofi"
-   target="_blank" rel="noopener noreferrer">
-  <div class="number">04</div>
-  <div>
-    <h3>Castlevania — Lost Painting (LoFi)</h3>
-    <p>An abandoned portrait gallery inside a sleeping vampire's castle.</p>
-  </div>
-</a>
+      <a class="track"
+         href="https://www.youtube.com/results?search_query=Castlevania+Lost+Painting+Lofi"
+         target="_blank" rel="noopener noreferrer">
+        <div class="number">04</div>
+        <div>
+          <h3>Castlevania — Lost Painting (LoFi)</h3>
+          <p>An abandoned portrait gallery inside a sleeping vampire's castle.</p>
+        </div>
+      </a>
 
-<a class="track"
-   href="https://www.youtube.com/results?search_query=Guustavv+Night+Night"
-   target="_blank" rel="noopener noreferrer">
-  <div class="number">05</div>
-  <div>
-    <h3>Guustavv — Night Night</h3>
-    <p>The last candle goes out. The night belongs to the undead.</p>
-  </div>
-</a>
+      <a class="track"
+         href="https://www.youtube.com/results?search_query=Guustavv+Night+Night"
+         target="_blank" rel="noopener noreferrer">
+        <div class="number">05</div>
+        <div>
+          <h3>Guustavv — Night Night</h3>
+          <p>The last candle goes out. The night belongs to the undead.</p>
+        </div>
+      </a>
 
       <div class="incident">
         <h3>☠ INCIDENT REPORT // SECTOR 09</h3>
@@ -460,11 +531,9 @@ body::before {
         </p>
         <div class="status">● UNDEAD ACTIVITY DETECTED</div>
       </div>
-
     </section>
 
     <aside class="archive">
-
       <h2>Archive Summary</h2>
 
       <p>
@@ -505,27 +574,19 @@ body::before {
         They appear to be wearing their original civilian uniforms.
       </p>
 
-      <div class="subtitle">
-        LUNAR ARCHIVE NODE // BI-WEEKLY TRANSMISSION
-      </div>
-
       <div class="notice">
         LISTENING IS REQUIRED
         <br><br>
         DO NOT APPROACH THE DEAD
       </div>
-
     </aside>
 
   </div>
 
   <section class="unicorn-section">
-
     <div class="unicorn-symbol">♘ ✧ ♘</div>
 
-    <div class="unicorn-title">
-      The Lunar Unicorns
-    </div>
+    <div class="unicorn-title">The Lunar Unicorns</div>
 
     <div class="unicorn-subtitle">
       CLASSIFIED SPECIMEN RECORD // BIOLOGICAL SECTOR 07
@@ -555,22 +616,21 @@ body::before {
       It recognizes them. It remembers something they have forgotten.</em>
     </p>
 
-    <div class="status">
-      ● SPECIMENS UNACCOUNTED FOR
-    </div>
-
+    <div class="status">● SPECIMENS UNACCOUNTED FOR</div>
   </section>
 
   <div class="ornament">✧ ── ☽ ── ✧</div>
 
-  <div class="footer">YOU WERE NEVER OFF AIR</div>
+  <footer>
+    <div class="footer">YOU WERE NEVER OFF AIR</div>
+    <div class="footer-small">
+      LUNAR ARCHIVE AUTHORITY · ALL MEMORIES SUBJECT TO RECLAMATION
+    </div>
+  </footer>
 
-  <div class="footer-small">
-    LUNAR ARCHIVE AUTHORITY · ALL MEMORIES SUBJECT TO RECLAMATION
-  </div>
-
-</div>
+</main>
 
 </body>
 </html>
+
 
